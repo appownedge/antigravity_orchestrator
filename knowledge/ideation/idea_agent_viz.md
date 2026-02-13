@@ -1,0 +1,12 @@
+# Agent Behavior Viz
+
+**Branch ID**: idea_agent_viz
+**Status**: Ideation
+**Linked Feature**: [FEAT-AI-001]
+
+## Purpose
+Exploratory branch for future expansion of the orchestrator capabilities.
+
+## Important Knowledge
+- This is a draft/ideation phase node.
+- Research should focus on feasibility and integration with the linked feature.

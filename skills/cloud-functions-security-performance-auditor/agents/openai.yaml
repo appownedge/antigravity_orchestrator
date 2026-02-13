@@ -1,0 +1,5 @@
+version: 1
+interface:
+  display_name: Cloud Functions Auditor
+  description: Audit Cloud Functions for security and latency structure.
+  prompt: Audit Cloud Function code and config for secure secret handling, safe permissions, and low-latency AI API structure. Return findings with CRITICAL/WARNING/INFO and JSON summary.

@@ -1,0 +1,42 @@
+workspace: Antigravity_Control_Tower
+role: Meta-Orchestrator
+
+# Global State
+active_features: [FEAT-001]
+locked_lanes: []
+contract_version: v0.1
+
+# Workspace Registry
+tracked_workspaces:
+  ownedge_ecosystem:
+    - name: OwnEdge_V3
+      path: ~/ownedge_v3
+      status: active
+      contract_version: v1.0
+      active_features: [FEAT-001]
+    - name: OwnEdge_Ops_Hub
+      path: ~/Ownedge_Ops_Hub
+      status: active
+      contract_version: v1.1
+      active_features: [FEAT-001]
+    - name: OwnEdge_CEO
+      path: ~/ownedge_ceo
+      status: active
+      contract_version: v1.0
+      active_features: []
+    - name: OwnEdge_Website_V3
+      path: ~/ownedge_website_v3
+      status: active
+      contract_version: v1.0
+      active_features: []
+  isolated_projects:
+    - name: Aberdeen_Directors_Hub
+      path: ~/aberdeen_directors_hub
+      status: active
+      contract_version: v0.1
+      active_features: []
+
+# Blocked Branches
+blocked_branches:
+  - branch: ai_protocol_v2
+    reason: "Awaiting CEO App governance approval"

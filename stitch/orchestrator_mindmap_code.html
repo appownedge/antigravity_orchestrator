@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workspace Overview - Control Tower</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4af35",
+                        "primary-hover": "#b8962a",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#050505",
+                        "surface-dark": "#121212",
+                        "border-dark": "#2a2a2a",
+                        "status-green": "#22c55e",
+                        "status-red": "#ef4444",
+                        "status-orange": "#f97316",
+                        "status-blue": "#3b82f6",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                    boxShadow: {
+                        'glow-primary': '0 0 15px -3px rgba(212, 175, 53, 0.3)',
+                        'glow-active': '0 0 20px -5px rgba(212, 175, 53, 0.5)',
+                        'glow-green': '0 0 15px -3px rgba(34, 197, 94, 0.3)',
+                        'glow-red': '0 0 15px -3px rgba(239, 68, 68, 0.3)',
+                        'glow-orange': '0 0 15px -3px rgba(249, 115, 22, 0.3)',
+                        'glow-blue': '0 0 15px -3px rgba(59, 130, 246, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444; 
+        }.bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, #2a2a2a 1px, transparent 1px),
+                              linear-gradient(to bottom, #2a2a2a 1px, transparent 1px);
+            mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
+        }.connector-path {
+            stroke-dasharray: 10;
+            animation: dash 30s linear infinite;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -1000;
+            }
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-300 font-display h-screen flex overflow-hidden selection:bg-primary/30 selection:text-white">
+<aside class="w-72 bg-black border-r border-border-dark flex flex-col z-20 shadow-2xl">
+<div class="p-5 border-b border-border-dark flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-black font-bold shadow-glow-primary">
+<span class="material-icons text-lg">hub</span>
+</div>
+<h1 class="font-bold text-white text-lg tracking-tight">VibeCoder</h1>
+</div>
+<div class="p-4">
+<div class="relative">
+<span class="material-icons absolute left-3 top-2.5 text-gray-500 text-sm">search</span>
+<input class="w-full bg-surface-dark border border-border-dark rounded-lg py-2 pl-9 pr-3 text-sm text-white focus:ring-1 focus:ring-primary focus:border-primary placeholder-gray-600 outline-none transition-all" placeholder="Find workspace..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-3 space-y-1">
+<div class="px-3 py-2 text-xs font-medium text-gray-500 uppercase tracking-wider">Recent</div>
+<button class="w-full text-left p-3 rounded-lg bg-surface-dark border border-primary/30 relative group shadow-glow-active transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-l-lg"></div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-white font-medium text-sm group-hover:text-primary transition-colors">CRM Backend V2</h3>
+<span class="h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-xs text-gray-500">Edited 2m ago</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-900/30 text-blue-400 border border-blue-800/50">In Progress</span>
+</div>
+</button>
+<button class="w-full text-left p-3 rounded-lg hover:bg-surface-dark border border-transparent hover:border-border-dark transition-all group">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-gray-300 font-medium text-sm group-hover:text-white">Legacy API Gateway</h3>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-xs text-gray-600">Edited 5h ago</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-red-900/30 text-red-400 border border-red-800/50">Needs Fix</span>
+</div>
+</button>
+<button class="w-full text-left p-3 rounded-lg hover:bg-surface-dark border border-transparent hover:border-border-dark transition-all group">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-gray-300 font-medium text-sm group-hover:text-white">Marketing Landing</h3>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-xs text-gray-600">Edited 1d ago</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-green-900/30 text-green-400 border border-green-800/50">Built</span>
+</div>
+</button>
+<button class="w-full text-left p-3 rounded-lg hover:bg-surface-dark border border-transparent hover:border-border-dark transition-all group">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-gray-300 font-medium text-sm group-hover:text-white">Internal Tools</h3>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-xs text-gray-600">Edited 3d ago</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-800 text-gray-400 border border-gray-700">Archived</span>
+</div>
+</button>
+</div>
+<div class="p-4 border-t border-border-dark">
+<button class="flex items-center justify-center w-full gap-2 py-2.5 rounded-lg border border-border-dark hover:bg-surface-dark text-sm text-gray-300 transition-colors">
+<span class="material-icons text-base">add</span>
+                New Workspace
+            </button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col relative bg-black">
+<header class="h-16 border-b border-border-dark bg-black/80 backdrop-blur-md flex items-center justify-between px-6 z-10 absolute top-0 left-0 right-0">
+<div class="flex items-center gap-4">
+<div class="flex items-center text-sm text-gray-500">
+<span class="hover:text-white cursor-pointer transition-colors">Workspaces</span>
+<span class="material-icons text-base mx-1">chevron_right</span>
+<span class="text-white font-medium">CRM Backend V2</span>
+</div>
+<div class="h-4 w-px bg-border-dark"></div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-dark border border-border-dark text-xs text-gray-300 hover:text-white hover:border-gray-600 transition-colors">
+<span>Status: All</span>
+<span class="material-icons text-sm">expand_more</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-dark border border-border-dark text-xs text-gray-300 hover:text-white hover:border-gray-600 transition-colors">
+<span>Agent: Neo</span>
+<span class="material-icons text-sm">expand_more</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-gray-300 border border-border-dark hover:bg-surface-dark transition-all">
+<span class="material-icons text-lg">map</span>
+                    Export Map
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-primary text-black hover:bg-primary-hover shadow-glow-primary transition-all">
+<span class="material-icons text-lg">sync</span>
+                    Sync Docs
+                </button>
+</div>
+</header>
+<div class="flex-1 relative overflow-hidden bg-black cursor-grab active:cursor-grabbing">
+<div class="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[800px]">
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0">
+<defs>
+<linearGradient id="goldGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color:#333;stop-opacity:1"></stop>
+<stop offset="50%" style="stop-color:#d4af35;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#333;stop-opacity:1"></stop>
+</linearGradient>
+</defs>
+<path d="M 600 400 C 600 400, 450 400, 350 300" fill="none" stroke="#333" stroke-width="2"></path>
+<path class="connector-path" d="M 600 400 C 600 400, 750 400, 850 300" fill="none" stroke="url(#goldGradient)" stroke-width="2"></path>
+<path d="M 600 400 C 600 400, 600 550, 600 600" fill="none" stroke="#333" stroke-width="2"></path>
+</svg>
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+<div class="w-48 bg-surface-dark border border-status-blue shadow-glow-blue p-4 rounded-xl shadow-2xl flex flex-col items-center gap-2 group transition-all">
+<div class="p-2 bg-black rounded-lg border border-border-dark">
+<span class="material-icons text-status-blue">dns</span>
+</div>
+<div class="text-center">
+<h3 class="text-white font-semibold text-sm">CRM Core System</h3>
+<p class="text-xs text-gray-500">v2.1.0 • Stable</p>
+</div>
+<div class="absolute -bottom-3 px-2 py-0.5 bg-gray-800 text-[10px] text-gray-300 rounded-full border border-gray-700">Root</div>
+</div>
+</div>
+<div class="absolute top-[300px] left-[350px] transform -translate-x-1/2 -translate-y-1/2 z-10">
+<div class="w-56 bg-surface-dark border border-status-green hover:shadow-glow-green p-3 rounded-lg shadow-xl flex items-start gap-3 transition-all cursor-pointer">
+<div class="flex-shrink-0 mt-1">
+<div class="w-2 h-2 rounded-full bg-status-green shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-gray-200 text-sm font-medium">Auth Module</h4>
+<span class="material-icons text-gray-600 text-xs" title="Low Risk">shield</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<div class="w-5 h-5 rounded-full bg-indigo-900 flex items-center justify-center text-[10px] text-indigo-200 border border-indigo-700">AS</div>
+<span class="text-[10px] text-gray-500">Agent Smith</span>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute top-[300px] left-[850px] transform -translate-x-1/2 -translate-y-1/2 z-10">
+<div class="relative w-64 bg-black border border-status-orange p-4 rounded-xl shadow-glow-orange flex flex-col gap-3 cursor-pointer ring-1 ring-status-orange/20">
+<div class="absolute -top-2 -right-2 w-5 h-5 bg-status-orange/80 rounded-full flex items-center justify-center border border-status-orange animate-pulse z-20" title="Bug Detected">
+<span class="material-icons text-white text-xs">bug_report</span>
+</div>
+<div class="flex items-center justify-between border-b border-status-orange/20 pb-2">
+<h4 class="text-white text-sm font-semibold">Payment Gateway</h4>
+<span class="text-[10px] px-2 py-0.5 rounded bg-status-orange/20 text-status-orange border border-status-orange/30">Bug Found</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-gray-500">Owner</span>
+<div class="flex items-center gap-1 text-gray-300">
+<div class="w-4 h-4 rounded-full bg-primary flex items-center justify-center text-[8px] text-black font-bold">N</div>
+<span>Agent Neo</span>
+</div>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-gray-500">Status</span>
+<span class="text-status-orange">Bug Fix</span>
+</div>
+</div>
+</div>
+<div class="absolute top-full left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-status-orange rounded-full border-2 border-black z-20"></div>
+</div>
+<div class="absolute top-[600px] left-[600px] transform -translate-x-1/2 -translate-y-1/2 z-10">
+<div class="w-56 bg-surface-dark border border-status-red hover:shadow-glow-red p-3 rounded-lg flex items-center gap-3 transition-all cursor-pointer">
+<span class="material-icons text-status-red">storage</span>
+<div>
+<h4 class="text-gray-300 text-sm font-medium">Postgres Cluster</h4>
+<p class="text-[10px] text-red-400">Connection Failed</p>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-20">
+<div class="bg-surface-dark/90 backdrop-blur-sm border border-border-dark rounded-full px-5 py-2 flex items-center gap-6 shadow-2xl">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-green shadow-[0_0_6px_rgba(34,197,94,0.6)]"></span>
+<span class="text-xs text-gray-300 font-medium">Complete</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-blue shadow-[0_0_6px_rgba(59,130,246,0.6)]"></span>
+<span class="text-xs text-gray-300 font-medium">In Progress</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-orange shadow-[0_0_6px_rgba(249,115,22,0.6)]"></span>
+<span class="text-xs text-gray-300 font-medium">Bug</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-red shadow-[0_0_6px_rgba(239,68,68,0.6)]"></span>
+<span class="text-xs text-gray-300 font-medium">Failing</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-6 left-6 flex flex-col gap-2">
+<div class="bg-surface-dark border border-border-dark rounded-lg flex flex-col overflow-hidden shadow-lg">
+<button class="p-2 hover:bg-white/5 text-gray-400 hover:text-white transition-colors border-b border-white/5">
+<span class="material-icons text-lg">add</span>
+</button>
+<button class="p-2 hover:bg-white/5 text-gray-400 hover:text-white transition-colors border-b border-white/5">
+<span class="material-icons text-lg">remove</span>
+</button>
+<button class="p-2 hover:bg-white/5 text-gray-400 hover:text-white transition-colors">
+<span class="material-icons text-lg">center_focus_strong</span>
+</button>
+</div>
+</div>
+<div class="absolute bottom-6 right-[420px] w-48 h-32 bg-surface-dark/90 border border-border-dark rounded-lg shadow-2xl p-2 hidden xl:block">
+<div class="w-full h-full bg-black/50 rounded relative overflow-hidden">
+<img class="w-full h-full object-cover opacity-50" data-alt="Abstract minimap representation" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxMjEyMTIiLz48Y2lyY2xlIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjMiIGZpbGw9IiM1NTUiLz48Y2lyY2xlIGN4PSI3MCUiIGN5PSIzMCUiIHI9IjMiIGZpbGw9IiNkNGFmMzUiLz48Y2lyY2xlIGN4PSIzMCUiIGN5PSIzMCUiIHI9IjMiIGZpbGw9IiM1NTUiLz48L3N2Zz4="/>
+<div class="absolute top-[20%] right-[20%] w-8 h-6 border border-status-orange rounded-sm shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
+</div>
+</div>
+</div>
+</main>
+<aside class="w-[400px] bg-surface-dark border-l border-border-dark flex flex-col z-20 shadow-2xl relative">
+<div class="px-6 py-5 border-b border-border-dark bg-surface-dark">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 bg-status-orange rounded-full shadow-glow-orange"></span>
+<span class="text-xs font-mono text-status-orange">ID: PG-402</span>
+</div>
+<h2 class="text-xl font-bold text-white tracking-tight">Payment Gateway</h2>
+</div>
+<button class="text-gray-500 hover:text-white transition-colors">
+<span class="material-icons text-xl">close</span>
+</button>
+</div>
+<div class="flex gap-6 mt-4 text-sm border-b border-white/5">
+<button class="pb-2 border-b-2 border-primary text-white font-medium">Overview</button>
+<button class="pb-2 border-b-2 border-transparent text-gray-500 hover:text-gray-300 transition-colors">Technical</button>
+<button class="pb-2 border-b-2 border-transparent text-gray-500 hover:text-gray-300 transition-colors">History</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<section>
+<h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+<span class="material-icons text-sm">assignment</span> Scope
+                </h3>
+<div class="bg-black/40 border border-border-dark rounded-lg p-3 text-sm text-gray-300 leading-relaxed">
+                    Integrate Stripe API v3 for subscription billing. Must handle webhooks for failed payments and successful renewals.
+                </div>
+</section>
+<section>
+<h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+<span class="material-icons text-sm">playlist_add_check</span> Acceptance Criteria
+                </h3>
+<div class="space-y-2">
+<label class="flex items-start gap-3 p-2 rounded hover:bg-white/5 cursor-pointer group transition-colors">
+<input checked="" class="mt-1 w-4 h-4 rounded bg-black border-gray-600 text-primary focus:ring-primary focus:ring-offset-0" type="checkbox"/>
+<span class="text-sm text-gray-400 line-through group-hover:text-gray-300">Basic API connection established</span>
+</label>
+<label class="flex items-start gap-3 p-2 rounded hover:bg-white/5 cursor-pointer group transition-colors">
+<input class="mt-1 w-4 h-4 rounded bg-black border-gray-600 text-primary focus:ring-primary focus:ring-offset-0" type="checkbox"/>
+<span class="text-sm text-gray-300 group-hover:text-white">Webhook endpoint validation</span>
+</label>
+<label class="flex items-start gap-3 p-2 rounded hover:bg-white/5 cursor-pointer group transition-colors">
+<input class="mt-1 w-4 h-4 rounded bg-black border-gray-600 text-primary focus:ring-primary focus:ring-offset-0" type="checkbox"/>
+<span class="text-sm text-gray-300 group-hover:text-white">Retry logic for 5xx errors</span>
+</label>
+</div>
+</section>
+<section class="grid grid-cols-2 gap-3">
+<div class="bg-black/40 border border-border-dark rounded-lg p-3">
+<div class="flex items-center justify-between mb-2">
+<h4 class="text-xs text-gray-500">Quality</h4>
+<span class="w-2 h-2 bg-status-orange rounded-full"></span>
+</div>
+<div class="text-sm font-medium text-white mb-1">Tests: 12/15 Pass</div>
+<div class="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-status-orange h-full w-[80%]"></div>
+</div>
+</div>
+<div class="bg-black/40 border border-border-dark rounded-lg p-3 relative overflow-hidden">
+<div class="absolute -right-3 -top-3 w-8 h-8 bg-status-orange/20 rounded-full blur-lg"></div>
+<div class="flex items-center justify-between mb-2">
+<h4 class="text-xs text-gray-500">Security</h4>
+<span class="material-icons text-xs text-red-400">shield</span>
+</div>
+<div class="text-sm font-medium text-red-300">High Risk</div>
+<div class="text-[10px] text-gray-500 mt-1">PCI compliance check needed</div>
+</div>
+</section>
+<section>
+<h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Assignee</h3>
+<div class="relative">
+<button class="w-full flex items-center justify-between bg-black border border-border-dark rounded-lg px-3 py-2 text-sm text-white hover:border-primary/50 transition-colors">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full" data-alt="Agent Neo Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6YJYmXZoIwBY-QvhObjcrO3C6-1E1iz7loRJ8DW97pi8cQXKL1iu-Pa0Z0K4L99HP23jUJ0XL8UOkOywzOSnpOFjueg4cA5q056_EGcgM6D24zzcfWW_50QpiQAesHLDTw93Hz2vTf6SnU6GJ1nf2kKeh8TWJlIlnMD5gSVBqoSIBxqqdawzNOf1SaeSq0GqSAy1lQZrdcuZSFtEAavzI6HLdjbIbUQ1ltd_zBvtz1IAAe9SI_4YCk-OGl4zJAkOanaZy9ocGlto"/>
+<span>Agent Neo</span>
+</div>
+<span class="material-icons text-gray-500">expand_more</span>
+</button>
+</div>
+</section>
+</div>
+<div class="p-6 border-t border-border-dark bg-surface-dark/95 backdrop-blur">
+<div class="mb-3">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-icons text-primary text-sm animate-pulse">auto_awesome</span>
+<span class="text-xs font-bold text-primary uppercase tracking-wide">Vibe AI</span>
+</div>
+<div class="flex gap-2 mb-3">
+<button class="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded px-2 py-1.5 text-xs text-gray-300 transition-colors">Implement</button>
+<button class="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded px-2 py-1.5 text-xs text-gray-300 transition-colors">Fix Bugs</button>
+<button class="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded px-2 py-1.5 text-xs text-gray-300 transition-colors">Refactor</button>
+</div>
+</div>
+<div class="relative">
+<textarea class="w-full bg-black border border-border-dark rounded-lg p-3 pr-10 text-sm text-white placeholder-gray-600 focus:ring-1 focus:ring-primary focus:border-primary resize-none outline-none h-20" placeholder="Ask AI about this branch..."></textarea>
+<button class="absolute bottom-2 right-2 p-1.5 bg-primary rounded text-black hover:bg-primary-hover transition-colors shadow-glow-primary">
+<span class="material-icons text-sm block">send</span>
+</button>
+</div>
+</div>
+</aside>
+
+</body></html>
